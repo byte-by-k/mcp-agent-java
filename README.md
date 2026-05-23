@@ -136,13 +136,13 @@ McpToolProvider toolProvider = McpToolProvider.builder()
     .build();
 
 // Declare the AI service interface
-interface HealerAgent {
+interface LazarusAgent {
     @SystemMessage("You are a failure analysis assistant. Use tools to inspect and resolve healing events.")
     String analyze(String query);
 }
 
 // Build the agent
-HealerAgent agent = AiServices.builder(HealerAgent.class)
+LazarusAgent agent = AiServices.builder(LazarusAgent.class)
     .chatLanguageModel(AnthropicChatModel.withApiKey(apiKey))
     .toolProvider(toolProvider)
     .build();
@@ -181,8 +181,8 @@ String result = agent.analyze("Show me all PENDING events from the last hour");
                                │ JDBC / JPA
                                ▼
                    ┌───────────────────────┐
-                   │   Healer DB           │
-                   │   (healer_events)     │
+                   │   Lazarus DB           │
+                   │   (lazarus_events)     │
                    └───────────────────────┘
 ```
 
@@ -218,7 +218,7 @@ curl -X POST http://localhost:8080/ask \
 
 ## Related Projects
 
-- **[lazarus-lib](https://github.com/byte-by-k/lazarus-lib)** — The Spring library that captures failures into the Healer DB
+- **[lazarus-lib](https://github.com/byte-by-k/lazarus-lib)** — The Spring library that captures failures into the Lazarus DB
 - **[lazarus-mcp](https://github.com/byte-by-k/lazarus-mcp)** — The MCP server this agent talks to
 - **[mcp-agent-python](https://github.com/byte-by-k/mcp-agent-python)** — The same agent pattern in Python
 
