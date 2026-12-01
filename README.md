@@ -9,6 +9,22 @@
 
 ---
 
+## Why MCP Agent — Java?
+
+I wanted a concrete Java example that connects an agent to an operational MCP server rather than a toy tool.
+
+[Spring AI](https://spring.io/projects/spring-ai) and [LangChain4j](https://docs.langchain4j.dev/) already support tool calling and MCP integrations. This repository is not another agent framework. It's a practical reference for how those frameworks can connect to the same Lazarus MCP server in a Java environment.
+
+| Approach | Why choose it |
+| --- | --- |
+| Spring AI | Natural fit for existing Spring Boot services and dependency injection. |
+| LangChain4j | An alternative Java abstraction for composing agents and tools. |
+| Direct SDK or REST calls | Prefer for fixed, predictable operations without agent reasoning. |
+
+**When I'd use it:** learning or prototyping Java-based operational agents; use the frameworks directly in a new production application.
+
+---
+
 ## What is MCP?
 
 The **Model Context Protocol** (MCP) is an open standard that lets AI models discover and call tools exposed by external servers — databases, APIs, file systems, internal services — in a structured, typed, and secure way.
